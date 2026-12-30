@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,259 +7,152 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- LOGIN VIEW -->
   <section id="loginView" class="login-shell">
     <div class="login-card">
-      <div class="brand-header">
-        <div class="brand-logo" aria-label="TOWN TEAM">
-          <svg viewBox="0 0 420 96" role="img" aria-label="Town Team White Logo">
-            <text x="210" y="56" text-anchor="middle" fill="#ffffff" font-size="52" font-weight="900" letter-spacing="2" font-family="Arial Black, Impact, sans-serif">TOWN TEAM</text>
-            <circle cx="394" cy="21" r="6.5" fill="none" stroke="#ffffff" stroke-width="1.6" />
-            <text x="394" y="23.5" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="700" font-family="Arial, sans-serif">R</text>
-            <text x="210" y="84" text-anchor="middle" fill="#e6f1f2" font-size="18.5" font-weight="600" letter-spacing="3.5" font-family="Segoe UI, Arial, sans-serif">OPERATIONS TRACKER</text>
-          </svg>
+      <div class="brand-lockup">
+        <div class="brand-mark">TT</div>
+        <div>
+          <h1 class="brand-title">TOWN TEAM</h1>
+          <p class="brand-sub">Operations Tracker</p>
         </div>
-        <h1 class="login-title">USER LOGIN</h1>
       </div>
 
-      <form id="loginForm" class="login-form" novalidate>
-        <div class="pill-field pill-user" dir="ltr">
-          <span class="pill-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#082428" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
-            </svg>
-          </span>
-          <input id="employeeId" type="text" placeholder="Employee ID / Username" autocomplete="username" required />
+      <form id="loginForm" class="login-form" autocomplete="off">
+        <div class="field">
+          <label for="loginId">Employee ID</label>
+          <input id="loginId" type="text" placeholder="Enter your ID" required />
         </div>
-
-        <div class="pill-field pill-pass" dir="ltr">
-          <input id="passcode" type="password" placeholder="Passcode / Password" autocomplete="current-password" required />
-          <button id="togglePass" type="button" class="pill-badge pill-btn" aria-label="إظهار أو إخفاء كلمة المرور" title="إظهار / إخفاء">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#082428" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="11" width="14" height="10" rx="2.5" />
-              <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
-              <circle cx="12" cy="15.5" r="1.3" fill="#082428" stroke="none" />
-            </svg>
-          </button>
+        <div class="field">
+          <label for="loginPass">Passcode</label>
+          <input id="loginPass" type="password" placeholder="Enter passcode" required />
         </div>
-
-        <button id="loginSubmitBtn" type="submit" class="login-btn">LOGIN</button>
-        <p id="loginError" class="status-msg"></p>
+        <p id="loginError" class="error-text" hidden></p>
+        <button type="submit" class="btn-primary full-width">Sign In</button>
       </form>
-
-      <p class="forgot-note">Forgot Passcode? Contact Area Manager</p>
-
-      <div class="demo-row">
-        <button type="button" data-demo="9471|191198">Admin (9471)</button>
-        <button type="button" data-demo="14965|14965">Abo Kbir 2</button>
-      </div>
-
-      <footer class="login-footer">© TOWN TEAM MENSWEAR · OPERATIONS SYSTEM</footer>
     </div>
   </section>
 
-  <div id="appView" class="dash-shell hidden">
-    <aside id="sidebar" class="sidebar">
-      <div>
-        <div class="sidebar-top">
-          <div class="sidebar-brand">
-            <span class="brand-mark">⚡</span>
-            <div>
-              <div class="brand-name">TOWN TEAM</div>
-              <div class="brand-sub">SHARQIA OPS</div>
-            </div>
-          </div>
-          <button id="collapseSidebar" type="button" class="collapse-btn" title="طي القائمة">‹</button>
+  <!-- APP VIEW -->
+  <div id="appView" class="app-shell" hidden>
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-pill">
+          <span class="brand-dot"></span>
+          <strong>TOWN TEAM</strong>
+          <span class="sep">·</span>
+          <span id="topbarRole">Operations</span>
         </div>
-
-        <nav class="nav-group">
-          <div class="nav-label">OVERVIEW</div>
-          <button type="button" class="nav-item active" data-tab="dashboard">📊 Dashboard</button>
-          <button type="button" class="nav-item" data-tab="tasks">✅ Daily Tasks <span id="navTasksCount" class="nav-pill">15</span></button>
-          <button type="button" class="nav-item" data-tab="submissions">📋 Submissions</button>
-          <button type="button" class="nav-item" data-tab="branches">🏬 Branches <span id="navStoresCount" class="nav-pill">10</span></button>
-          <button type="button" class="nav-item" data-tab="staff">👥 Man Power <span id="navUsersCount" class="nav-pill">31</span></button>
-
-          <div class="sidebar-taskbar">
-            <div class="nav-label" id="sidebarTaskBarTitle">TASK BAR · DAILY</div>
-            <div id="sidebarCategoryList" class="sidebar-cat-list"></div>
-          </div>
-        </nav>
       </div>
 
-      <div class="sidebar-footer">
-        <div class="avatar-circle" id="userInitials">BA</div>
-        <div class="user-meta">
-          <div id="sessionMeta" class="session-name">Belal Ahmed</div>
-          <div id="sessionSub" class="session-sub">All Stores • Admin</div>
+      <div class="topbar-center">
+        <div class="donut-wrap" title="Completion Progress">
+          <svg class="donut-svg" viewBox="0 0 42 42">
+            <circle class="donut-ring" cx="21" cy="21" r="15.915"></circle>
+            <circle id="topDonutSegment" class="donut-segment" cx="21" cy="21" r="15.915" stroke-dasharray="0 100" stroke-dashoffset="25"></circle>
+          </svg>
+          <span id="topDonutLabel" class="donut-text">0%</span>
         </div>
-        <button id="logoutBtn" type="button" class="icon-logout" title="تسجيل خروج">↪</button>
       </div>
-    </aside>
 
-    <div class="main-col">
-      <header class="topbar">
-        <div class="search-box">
-          <span>🔍</span>
-          <input id="globalSearch" type="search" placeholder="Search task, branch, employee..." />
-          <kbd>⌘K</kbd>
-        </div>
-        <div class="topbar-actions">
-          <button id="quickTaskBtn" type="button" class="btn-green">+ Daily Tasks</button>
-          <button id="topExportBtn" type="button" class="btn-soft">Export CSV</button>
-          <span id="liveClock" class="clock-badge">--:--</span>
-        </div>
-      </header>
+      <div class="topbar-right">
+        <span id="syncBadge" class="sync-badge">Firestore: Ready</span>
+        <button id="themeToggle" class="btn-ghost" type="button" title="Toggle Light/Dark Mode">Theme</button>
+        <span id="userBadge" class="user-badge"></span>
+        <button id="logoutBtn" class="btn-ghost" type="button">Sign Out</button>
+      </div>
+    </header>
 
-      <main class="content-area">
-        <div class="page-head">
-          <div>
-            <h1 id="pageTitle">Dashboard</h1>
-            <p id="pageSubtitle">Sharqia Area Operations Follow-Up</p>
+    <!-- MAIN LAYOUT -->
+    <div class="workspace">
+      <!-- CONTENT AREA -->
+      <main class="main-panel">
+        <!-- FILTERS BAR -->
+        <div class="filters-bar">
+          <div class="filter-group">
+            <label for="dateFilter">Date</label>
+            <input id="dateFilter" type="date" />
           </div>
-          <div class="filters-row">
+          <div class="filter-group" id="storeFilterWrap">
+            <label for="storeFilter">Branch</label>
             <select id="storeFilter"></select>
-            <select id="statusFilter">
-              <option value="ALL">كل الحالات</option>
-              <option value="On Time">On Time</option>
-              <option value="Late">Late</option>
-            </select>
+          </div>
+          <div class="filter-actions">
+            <button id="refreshCloudBtn" class="btn-outline" type="button">Sync Now</button>
+            <button id="exportCsvBtn" class="btn-outline" type="button">Export CSV</button>
           </div>
         </div>
 
-        <section id="adminDashboardSection" class="hidden">
-          <div class="kpi-grid">
-            <article class="kpi-card">
-              <div class="kpi-top"><span>Total Submissions</span><span class="kpi-icon green">📦</span></div>
-              <div id="kpiTotal" class="kpi-val">0</div>
-              <div class="kpi-foot pos">↗ All branches</div>
-              <svg class="sparkline" viewBox="0 0 200 32" preserveAspectRatio="none">
-                <path d="M0 24 Q 40 18, 80 21 T 160 12 T 200 9" fill="none" stroke="#16a34a" stroke-width="2.2" />
-              </svg>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-top"><span>On Time Tasks</span><span class="kpi-icon teal">✅</span></div>
-              <div id="kpiOnTime" class="kpi-val">0</div>
-              <div class="kpi-foot pos">↗ Within SLA</div>
-              <svg class="sparkline" viewBox="0 0 200 32" preserveAspectRatio="none">
-                <path d="M0 26 Q 50 22, 100 16 T 200 7" fill="none" stroke="#0d9488" stroke-width="2.2" />
-              </svg>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-top"><span>Late Submissions</span><span class="kpi-icon blue">⏱️</span></div>
-              <div id="kpiLate" class="kpi-val">0</div>
-              <div class="kpi-foot neg">↘ Follow up</div>
-              <svg class="sparkline" viewBox="0 0 200 32" preserveAspectRatio="none">
-                <path d="M0 12 Q 60 18, 120 14 T 200 22" fill="none" stroke="#2563eb" stroke-width="2.2" />
-              </svg>
-            </article>
+        <!-- TAB: TASKS (BRANCH STAFF & MANAGERS) -->
+        <section id="tabTasks" class="tab-panel" hidden>
+          <div class="panel-header">
+            <h2 id="activeTaskBarTitle">Daily Tasks</h2>
+            <span id="activeTaskBarMeta" class="muted"></span>
           </div>
-
-          <div class="charts-grid">
-            <article class="panel-card">
-              <div class="panel-head">
-                <div>
-                  <h2>Overview</h2>
-                  <p>Hourly performance for today</p>
-                </div>
-                <div class="seg-tabs" id="chartMetricTabs">
-                  <button type="button" class="seg-btn active" data-metric="total">All</button>
-                  <button type="button" class="seg-btn" data-metric="ontime">On Time</button>
-                  <button type="button" class="seg-btn" data-metric="late">Late</button>
-                </div>
-              </div>
-              <div id="overviewChartWrap" class="overview-chart-wrap"></div>
-            </article>
-
-            <div class="side-stack">
-              <article class="panel-card">
-                <div class="panel-head">
-                  <div><h2>Branch Coverage</h2><p>Man Power distribution</p></div>
-                </div>
-                <div class="donut-layout">
-                  <div id="donutChartWrap" class="donut-wrap"></div>
-                  <ul id="donutLegend" class="donut-legend"></ul>
-                </div>
-              </article>
-
-              <article class="panel-card">
-                <div class="panel-head">
-                  <div><h2>Daily Targets</h2><p>Toward 15 daily tasks</p></div>
-                </div>
-                <div id="goalsList" class="goals-list"></div>
-              </article>
-            </div>
-          </div>
+          <div id="taskItemsContainer" class="cards-grid"></div>
         </section>
 
-        <section id="tasksSection">
-          <div class="panel-card task-bar-panel">
-            <div class="task-bar-header">
-              <div>
-                <div class="task-bar-kicker">TASK BAR</div>
-                <h2 id="activeTaskBarTitle">Daily</h2>
-              </div>
-              <span id="taskProgressBadge" class="progress-chip">0 / 15 Done</span>
-            </div>
-            <div id="categoryTabs" class="category-tabs"></div>
+        <!-- TAB: SUBMISSIONS LOG -->
+        <section id="tabSubmissions" class="tab-panel" hidden>
+          <div class="panel-header">
+            <h2>Submission Log</h2>
+            <span id="submissionCountLabel" class="muted">0 records</span>
           </div>
-
-          <div id="taskItemsList" class="task-items-stack"></div>
+          <div id="submissionsContainer" class="table-wrap"></div>
         </section>
 
-        <article id="submissionsPanel" class="panel-card">
-          <div class="panel-head">
-            <h2>Submissions Log</h2>
-            <span id="rowsCountLabel">0 rows</span>
+        <!-- TAB: ADMIN DASHBOARD -->
+        <section id="tabDashboard" class="tab-panel" hidden>
+          <div class="slicer-row">
+            <div class="filter-group">
+              <label for="adminDateSlicer">Date</label>
+              <input id="adminDateSlicer" type="date" />
+            </div>
+            <div class="filter-group">
+              <label for="adminBranchSlicer">Branch</label>
+              <select id="adminBranchSlicer"></select>
+            </div>
+            <div class="filter-group">
+              <label for="adminTaskSlicer">Task Group</label>
+              <select id="adminTaskSlicer">
+                <option value="ALL">All Groups</option>
+                <option value="Daily">Daily</option>
+                <option value="Weekly">Weekly (Managers)</option>
+                <option value="Checklists">Section Checklist</option>
+              </select>
+            </div>
           </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>الفرع</th>
-                  <th>الموظف</th>
-                  <th>المهمة</th>
-                  <th>الفئة</th>
-                  <th>Start - Deadline</th>
-                  <th>وقت التسليم</th>
-                  <th>الحالة</th>
-                  <th>الصور</th>
-                  <th>النص</th>
-                </tr>
-              </thead>
-              <tbody id="submissionsBody"></tbody>
-            </table>
-          </div>
-        </article>
+          <div id="adminMetricsGrid" class="metrics-grid"></div>
+        </section>
 
-        <article id="directoryPanel" class="panel-card hidden">
-          <div class="panel-head">
-            <h2 id="directoryTitle">Directory</h2>
-            <span id="directoryMeta">0 records</span>
+        <!-- TAB: ASSOCIATE REVIEW (ADMIN) -->
+        <section id="tabAssociateReview" class="tab-panel" hidden>
+          <div class="panel-header">
+            <h2>Associate Review</h2>
+            <span class="muted">Branch-to-Employee Hierarchy</span>
           </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead id="directoryHead"></thead>
-              <tbody id="directoryBody"></tbody>
-            </table>
-          </div>
-        </article>
+          <div id="associateReviewContainer" class="table-wrap"></div>
+        </section>
       </main>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Navigation</h3>
+          <div id="navTabsContainer" class="nav-list"></div>
+        </div>
+        <div class="sidebar-section" id="taskBarSidebarWrap">
+          <h3 class="sidebar-title">Tasks</h3>
+          <div id="taskBarsTree" class="tree-list"></div>
+        </div>
+      </aside>
     </div>
   </div>
 
-  <div id="photoModal" class="modal hidden">
-    <div class="modal-box">
-      <div class="modal-head">
-        <button id="closeModal" type="button" class="btn-soft">إغلاق</button>
-        <div id="modalThumbs" class="modal-thumbs"></div>
-      </div>
-      <img id="modalImg" alt="Submission proof" />
-    </div>
-  </div>
-
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
